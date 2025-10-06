@@ -19,12 +19,12 @@ export default function CartSummary({ items, onCheckout, showCheckoutButton = tr
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <ShoppingCart className="h-5 w-5" />
-            Your Cart
+            Seu Carrinho
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground" data-testid="text-empty-cart">
-            Your cart is empty
+            Seu carrinho está vazio
           </p>
         </CardContent>
       </Card>
@@ -36,7 +36,7 @@ export default function CartSummary({ items, onCheckout, showCheckoutButton = tr
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <ShoppingCart className="h-5 w-5" />
-          Your Cart ({itemCount} {itemCount === 1 ? 'item' : 'items'})
+          Seu Carrinho ({itemCount} {itemCount === 1 ? 'item' : 'itens'})
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -47,7 +47,7 @@ export default function CartSummary({ items, onCheckout, showCheckoutButton = tr
                 {item.name} × {item.quantity}
               </span>
               <span className="font-semibold text-foreground" data-testid={`cart-item-price-${item.id}`}>
-                ${(parseFloat(item.price) * item.quantity).toFixed(2)}
+                R$ {(parseFloat(item.price) * item.quantity).toFixed(2)}
               </span>
             </div>
           ))}
@@ -55,7 +55,7 @@ export default function CartSummary({ items, onCheckout, showCheckoutButton = tr
         <div className="border-t pt-4">
           <div className="flex justify-between text-lg font-bold">
             <span>Total</span>
-            <span data-testid="text-total">${total.toFixed(2)}</span>
+            <span data-testid="text-total">R$ {total.toFixed(2)}</span>
           </div>
         </div>
         {showCheckoutButton && (
@@ -65,7 +65,7 @@ export default function CartSummary({ items, onCheckout, showCheckoutButton = tr
             onClick={onCheckout}
             data-testid="button-checkout"
           >
-            Proceed to Checkout
+            Ir para o Checkout
           </Button>
         )}
       </CardContent>

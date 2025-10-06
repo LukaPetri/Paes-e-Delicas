@@ -11,10 +11,10 @@ export default function HeroSection() {
       </div>
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
         <h1 className="font-serif text-5xl font-bold text-white md:text-6xl" data-testid="hero-title">
-          Artisan Bakery
+          Padaria Artesanal
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-white/90 md:text-xl" data-testid="hero-subtitle">
-          Fresh baked goods made daily with the finest ingredients. Order for pickup or delivery.
+          Produtos frescos feitos diariamente com os melhores ingredientes. Peça para retirada ou entrega.
         </p>
       </div>
     </div>

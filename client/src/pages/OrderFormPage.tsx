@@ -12,11 +12,11 @@ import { orderInfoSchema, type OrderInfo, type CartItem } from '@shared/schema';
 import { ChevronLeft } from 'lucide-react';
 
 const STEPS = [
-  { id: 1, label: 'Select Items' },
-  { id: 2, label: 'Your Info' },
-  { id: 3, label: 'Review' },
-  { id: 4, label: 'Payment' },
-  { id: 5, label: 'Confirmed' },
+  { id: 1, label: 'Selecionar Itens' },
+  { id: 2, label: 'Suas Informações' },
+  { id: 3, label: 'Revisar' },
+  { id: 4, label: 'Pagamento' },
+  { id: 5, label: 'Confirmado' },
 ];
 
 interface OrderFormPageProps {
@@ -59,17 +59,17 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
               data-testid="button-back"
             >
               <ChevronLeft className="mr-2 h-4 w-4" />
-              Back to Menu
+              Voltar ao Cardápio
             </Button>
 
             <Card>
               <CardHeader>
-                <CardTitle className="font-serif text-2xl">Contact & Delivery Information</CardTitle>
+                <CardTitle className="font-serif text-2xl">Informações de Contato e Entrega</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Full Name *</Label>
+                    <Label htmlFor="name">Nome Completo *</Label>
                     <Input
                       id="name"
                       {...register('name')}
@@ -84,7 +84,7 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number *</Label>
+                    <Label htmlFor="phone">Telefone *</Label>
                     <Input
                       id="phone"
                       type="tel"
@@ -100,7 +100,7 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email Address *</Label>
+                    <Label htmlFor="email">E-mail *</Label>
                     <Input
                       id="email"
                       type="email"
@@ -116,7 +116,7 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
                   </div>
 
                   <div className="space-y-3">
-                    <Label>Order Method *</Label>
+                    <Label>Método de Pedido *</Label>
                     <RadioGroup
                       defaultValue={orderInfo.method}
                       onValueChange={(value) => register('method').onChange({ target: { value } })}
@@ -124,13 +124,13 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="pickup" id="pickup" data-testid="radio-pickup" />
                         <Label htmlFor="pickup" className="font-normal">
-                          Pickup at Bakery
+                          Retirar na Padaria
                         </Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="delivery" id="delivery" data-testid="radio-delivery" />
                         <Label htmlFor="delivery" className="font-normal">
-                          Home Delivery
+                          Entrega em Casa
                         </Label>
                       </div>
                     </RadioGroup>
@@ -138,11 +138,11 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
 
                   {method === 'delivery' && (
                     <div className="space-y-2">
-                      <Label htmlFor="address">Delivery Address *</Label>
+                      <Label htmlFor="address">Endereço de Entrega *</Label>
                       <Input
                         id="address"
                         {...register('address')}
-                        placeholder="Enter your delivery address"
+                        placeholder="Digite seu endereço de entrega"
                         data-testid="input-address"
                         aria-invalid={!!errors.address}
                       />
@@ -155,7 +155,7 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
                   )}
 
                   <Button type="submit" size="lg" className="w-full" data-testid="button-next">
-                    Continue to Review
+                    Continuar para Revisão
                   </Button>
                 </form>
               </CardContent>

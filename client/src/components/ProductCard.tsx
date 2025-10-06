@@ -30,7 +30,7 @@ export default function ProductCard({ product, quantity, onAdd, onRemove }: Prod
         </p>
         <div className="mt-4 flex items-center justify-between">
           <span className="text-2xl font-bold text-primary" data-testid={`text-price-${product.id}`}>
-            ${parseFloat(product.price).toFixed(2)}
+            R$ {parseFloat(product.price).toFixed(2)}
           </span>
           <div className="flex items-center gap-2">
             <Button

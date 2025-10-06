@@ -8,11 +8,11 @@ import { ChevronLeft, CreditCard, Lock } from 'lucide-react';
 import type { CartItem } from '@shared/schema';
 
 const STEPS = [
-  { id: 1, label: 'Select Items' },
-  { id: 2, label: 'Your Info' },
-  { id: 3, label: 'Review' },
-  { id: 4, label: 'Payment' },
-  { id: 5, label: 'Confirmed' },
+  { id: 1, label: 'Selecionar Itens' },
+  { id: 2, label: 'Suas Informações' },
+  { id: 3, label: 'Revisar' },
+  { id: 4, label: 'Pagamento' },
+  { id: 5, label: 'Confirmado' },
 ];
 
 interface PaymentPageProps {
@@ -30,7 +30,7 @@ export default function PaymentPage({ cart, onNext, onBack }: PaymentPageProps) 
 
   const handlePay = () => {
     if (!/^\d{16}$/.test(card)) {
-      setError('Please enter a valid 16-digit card number');
+      setError('Por favor, digite um número de cartão válido com 16 dígitos');
       return;
     }
     setError('');
@@ -46,7 +46,7 @@ export default function PaymentPage({ cart, onNext, onBack }: PaymentPageProps) 
         <Card className="w-full max-w-md">
           <CardContent className="p-12 text-center">
             <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-            <p className="text-lg font-medium text-foreground">Processing payment...</p>
+            <p className="text-lg font-medium text-foreground">Processando pagamento...</p>
           </CardContent>
         </Card>
       </div>
@@ -66,28 +66,28 @@ export default function PaymentPage({ cart, onNext, onBack }: PaymentPageProps) 
             data-testid="button-back"
           >
             <ChevronLeft className="mr-2 h-4 w-4" />
-            Back to Review
+            Voltar à Revisão
           </Button>
 
           <Card>
             <CardHeader>
               <CardTitle className="font-serif text-2xl flex items-center gap-2">
                 <CreditCard className="h-6 w-6" />
-                Payment Information
+                Informações de Pagamento
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="rounded-lg bg-muted p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-medium text-foreground">Order Total</span>
+                  <span className="text-lg font-medium text-foreground">Total do Pedido</span>
                   <span className="text-2xl font-bold text-primary" data-testid="text-payment-total">
-                    ${total.toFixed(2)}
+                    R$ {total.toFixed(2)}
                   </span>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="card">Card Number</Label>
+                <Label htmlFor="card">Número do Cartão</Label>
                 <div className="relative">
                   <Input
                     id="card"
@@ -107,13 +107,13 @@ export default function PaymentPage({ cart, onNext, onBack }: PaymentPageProps) 
                   </p>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  Demo mode: Enter any 16 digits
+                  Modo demonstração: Digite qualquer 16 dígitos
                 </p>
               </div>
 
               <div className="flex items-center gap-2 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
                 <Lock className="h-4 w-4" />
-                <span>Your payment information is secure and encrypted</span>
+                <span>Suas informações de pagamento são seguras e criptografadas</span>
               </div>
 
               <Button
@@ -122,7 +122,7 @@ export default function PaymentPage({ cart, onNext, onBack }: PaymentPageProps) 
                 onClick={handlePay}
                 data-testid="button-pay"
               >
-                Complete Payment
+                Finalizar Pagamento
               </Button>
             </CardContent>
           </Card>

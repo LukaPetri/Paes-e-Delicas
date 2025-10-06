@@ -15,54 +15,54 @@ import muffinImage from '@assets/generated_images/Muffin_product_photo_88454fb3.
 const MOCK_PRODUCTS: Product[] = [
   {
     id: '1',
-    name: 'Artisan Sourdough',
-    description: 'Traditional sourdough bread with a crispy golden crust and tangy flavor',
+    name: 'Pão Artesanal',
+    description: 'Pão tradicional de fermentação natural com crosta crocante e sabor marcante',
     price: '8.99',
     imageUrl: sourdoughImage,
   },
   {
     id: '2',
-    name: 'Butter Croissants',
-    description: 'Flaky, buttery croissants baked fresh every morning',
+    name: 'Croissants de Manteiga',
+    description: 'Croissants folhados e amanteigados, assados frescos toda manhã',
     price: '4.99',
     imageUrl: croissantImage,
   },
   {
     id: '3',
-    name: 'Cinnamon Rolls',
-    description: 'Warm cinnamon rolls with cream cheese frosting',
+    name: 'Rolinhos de Canela',
+    description: 'Rolinhos de canela quentinhos com cobertura de cream cheese',
     price: '6.49',
     imageUrl: cinnamonRollImage,
   },
   {
     id: '4',
-    name: 'Chocolate Chip Cookies',
-    description: 'Classic cookies with Belgian chocolate chips',
+    name: 'Cookies de Chocolate',
+    description: 'Cookies clássicos com gotas de chocolate belga',
     price: '3.99',
     imageUrl: cookieImage,
   },
   {
     id: '5',
-    name: 'French Baguette',
-    description: 'Authentic French baguette with a crispy crust',
+    name: 'Baguete Francesa',
+    description: 'Baguete francesa autêntica com crosta crocante',
     price: '5.49',
     imageUrl: baguetteImage,
   },
   {
     id: '6',
-    name: 'Blueberry Muffins',
-    description: 'Moist muffins bursting with fresh blueberries',
+    name: 'Muffins de Blueberry',
+    description: 'Muffins macios recheados com blueberries frescos',
     price: '4.49',
     imageUrl: muffinImage,
   },
 ];
 
 const STEPS = [
-  { id: 1, label: 'Select Items' },
-  { id: 2, label: 'Your Info' },
-  { id: 3, label: 'Review' },
-  { id: 4, label: 'Payment' },
-  { id: 5, label: 'Confirmed' },
+  { id: 1, label: 'Selecionar Itens' },
+  { id: 2, label: 'Suas Informações' },
+  { id: 3, label: 'Revisar' },
+  { id: 4, label: 'Pagamento' },
+  { id: 5, label: 'Confirmado' },
 ];
 
 interface ProductListPageProps {
@@ -109,10 +109,10 @@ export default function ProductListPage({ cart, setCart, onNext }: ProductListPa
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_380px]">
           <div>
             <h2 className="font-serif text-3xl font-bold text-foreground" data-testid="text-menu-title">
-              Our Menu
+              Nosso Cardápio
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Choose from our selection of freshly baked goods
+              Escolha entre nossa seleção de produtos fresquinhos
             </p>
             
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">

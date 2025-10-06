@@ -5,11 +5,11 @@ import { CheckCircle2, Package, Truck } from 'lucide-react';
 import type { CartItem, OrderInfo } from '@shared/schema';
 
 const STEPS = [
-  { id: 1, label: 'Select Items' },
-  { id: 2, label: 'Your Info' },
-  { id: 3, label: 'Review' },
-  { id: 4, label: 'Payment' },
-  { id: 5, label: 'Confirmed' },
+  { id: 1, label: 'Selecionar Itens' },
+  { id: 2, label: 'Suas Informações' },
+  { id: 3, label: 'Revisar' },
+  { id: 4, label: 'Pagamento' },
+  { id: 5, label: 'Confirmado' },
 ];
 
 interface ConfirmationPageProps {
@@ -33,16 +33,16 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
                 <CheckCircle2 className="h-12 w-12 text-primary-foreground" />
               </div>
               <h2 className="font-serif text-3xl font-bold text-foreground" data-testid="text-thank-you">
-                Thank You for Your Order!
+                Obrigado pelo Seu Pedido!
               </h2>
               <p className="mt-2 text-muted-foreground">
-                Your order has been successfully placed
+                Seu pedido foi realizado com sucesso
               </p>
             </div>
 
             <CardContent className="space-y-6 p-8">
               <div className="rounded-lg bg-muted p-4">
-                <p className="text-sm text-muted-foreground">Order Number</p>
+                <p className="text-sm text-muted-foreground">Número do Pedido</p>
                 <p className="text-2xl font-bold text-foreground" data-testid="text-order-id">
                   {orderId}
                 </p>
@@ -50,7 +50,7 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
-                  <h3 className="mb-4 font-semibold text-foreground">Order Items</h3>
+                  <h3 className="mb-4 font-semibold text-foreground">Itens do Pedido</h3>
                   <div className="space-y-3">
                     {cart.map((item) => (
                       <div
@@ -62,7 +62,7 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
                           {item.name} × {item.quantity}
                         </span>
                         <span className="font-medium text-foreground">
-                          ${(parseFloat(item.price) * item.quantity).toFixed(2)}
+                          R$ {(parseFloat(item.price) * item.quantity).toFixed(2)}
                         </span>
                       </div>
                     ))}
@@ -71,7 +71,7 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
 
                 <div>
                   <h3 className="mb-4 font-semibold text-foreground">
-                    {orderInfo.method === 'pickup' ? 'Pickup' : 'Delivery'} Details
+                    Detalhes da {orderInfo.method === 'pickup' ? 'Retirada' : 'Entrega'}
                   </h3>
                   <div className="space-y-3 text-sm">
                     <div className="flex items-start gap-3">
@@ -83,18 +83,18 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
                       <div>
                         {orderInfo.method === 'pickup' ? (
                           <p className="text-foreground" data-testid="text-pickup-info">
-                            We'll have your order ready for pickup at the bakery within 30 minutes.
+                            Seu pedido estará pronto para retirada na padaria em até 30 minutos.
                           </p>
                         ) : (
                           <div data-testid="text-delivery-info">
                             <p className="text-foreground">
-                              Your order will be delivered to:
+                              Seu pedido será entregue em:
                             </p>
                             <p className="mt-1 font-medium text-foreground">
                               {orderInfo.address}
                             </p>
                             <p className="mt-2 text-muted-foreground">
-                              Expected delivery: 45-60 minutes
+                              Previsão de entrega: 45-60 minutos
                             </p>
                           </div>
                         )}
@@ -106,7 +106,7 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
 
               <div className="border-t pt-6">
                 <p className="text-sm text-muted-foreground">
-                  A confirmation email has been sent to{' '}
+                  Um e-mail de confirmação foi enviado para{' '}
                   <span className="font-medium text-foreground">{orderInfo.email}</span>
                 </p>
               </div>
@@ -117,7 +117,7 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
                 onClick={onRestart}
                 data-testid="button-new-order"
               >
-                Place Another Order
+                Fazer Outro Pedido
               </Button>
             </CardContent>
           </Card>

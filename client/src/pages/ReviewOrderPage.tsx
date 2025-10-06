@@ -5,11 +5,11 @@ import { ChevronLeft } from 'lucide-react';
 import type { CartItem, OrderInfo } from '@shared/schema';
 
 const STEPS = [
-  { id: 1, label: 'Select Items' },
-  { id: 2, label: 'Your Info' },
-  { id: 3, label: 'Review' },
-  { id: 4, label: 'Payment' },
-  { id: 5, label: 'Confirmed' },
+  { id: 1, label: 'Selecionar Itens' },
+  { id: 2, label: 'Suas Informações' },
+  { id: 3, label: 'Revisar' },
+  { id: 4, label: 'Pagamento' },
+  { id: 5, label: 'Confirmado' },
 ];
 
 interface ReviewOrderPageProps {
@@ -35,17 +35,17 @@ export default function ReviewOrderPage({ cart, orderInfo, onNext, onBack }: Rev
             data-testid="button-back"
           >
             <ChevronLeft className="mr-2 h-4 w-4" />
-            Back to Contact Info
+            Voltar às Informações
           </Button>
 
           <h2 className="font-serif text-3xl font-bold text-foreground mb-8" data-testid="text-review-title">
-            Review Your Order
+            Revise Seu Pedido
           </h2>
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle>Order Items</CardTitle>
+                <CardTitle>Itens do Pedido</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {cart.map((item) => (
@@ -57,18 +57,18 @@ export default function ReviewOrderPage({ cart, orderInfo, onNext, onBack }: Rev
                     <div>
                       <p className="font-medium text-foreground">{item.name}</p>
                       <p className="text-sm text-muted-foreground">
-                        Quantity: {item.quantity}
+                        Quantidade: {item.quantity}
                       </p>
                     </div>
                     <p className="font-semibold text-foreground" data-testid={`review-item-price-${item.id}`}>
-                      ${(parseFloat(item.price) * item.quantity).toFixed(2)}
+                      R$ {(parseFloat(item.price) * item.quantity).toFixed(2)}
                     </p>
                   </div>
                 ))}
                 <div className="border-t pt-4">
                   <div className="flex justify-between text-lg font-bold">
                     <span>Total</span>
-                    <span data-testid="text-review-total">${total.toFixed(2)}</span>
+                    <span data-testid="text-review-total">R$ {total.toFixed(2)}</span>
                   </div>
                 </div>
               </CardContent>
@@ -76,30 +76,30 @@ export default function ReviewOrderPage({ cart, orderInfo, onNext, onBack }: Rev
 
             <Card>
               <CardHeader>
-                <CardTitle>Contact Information</CardTitle>
+                <CardTitle>Informações de Contato</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div data-testid="review-contact-name">
-                  <p className="text-sm text-muted-foreground">Name</p>
+                  <p className="text-sm text-muted-foreground">Nome</p>
                   <p className="font-medium text-foreground">{orderInfo.name}</p>
                 </div>
                 <div data-testid="review-contact-phone">
-                  <p className="text-sm text-muted-foreground">Phone</p>
+                  <p className="text-sm text-muted-foreground">Telefone</p>
                   <p className="font-medium text-foreground">{orderInfo.phone}</p>
                 </div>
                 <div data-testid="review-contact-email">
-                  <p className="text-sm text-muted-foreground">Email</p>
+                  <p className="text-sm text-muted-foreground">E-mail</p>
                   <p className="font-medium text-foreground">{orderInfo.email}</p>
                 </div>
                 <div data-testid="review-contact-method">
-                  <p className="text-sm text-muted-foreground">Order Method</p>
+                  <p className="text-sm text-muted-foreground">Método de Pedido</p>
                   <p className="font-medium text-foreground">
-                    {orderInfo.method === 'pickup' ? 'Pickup at Bakery' : 'Home Delivery'}
+                    {orderInfo.method === 'pickup' ? 'Retirar na Padaria' : 'Entrega em Casa'}
                   </p>
                 </div>
                 {orderInfo.method === 'delivery' && orderInfo.address && (
                   <div data-testid="review-contact-address">
-                    <p className="text-sm text-muted-foreground">Delivery Address</p>
+                    <p className="text-sm text-muted-foreground">Endereço de Entrega</p>
                     <p className="font-medium text-foreground">{orderInfo.address}</p>
                   </div>
                 )}
@@ -109,7 +109,7 @@ export default function ReviewOrderPage({ cart, orderInfo, onNext, onBack }: Rev
 
           <div className="mt-8 flex justify-end">
             <Button size="lg" onClick={onNext} data-testid="button-next">
-              Proceed to Payment
+              Ir para Pagamento
             </Button>
           </div>
         </div>

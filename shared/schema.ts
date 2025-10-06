@@ -39,9 +39,9 @@ export interface CartItem extends Product {
 }
 
 export const orderInfoSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  phone: z.string().min(1, "Phone is required"),
-  email: z.string().email("Valid email is required"),
+  name: z.string().min(1, "Nome é obrigatório"),
+  phone: z.string().min(1, "Telefone é obrigatório"),
+  email: z.string().email("E-mail válido é obrigatório"),
   method: z.enum(["pickup", "delivery"]),
   address: z.string().optional(),
 });
