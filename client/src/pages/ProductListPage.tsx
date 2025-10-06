@@ -109,10 +109,10 @@ export default function ProductListPage({ cart, setCart, onNext }: ProductListPa
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_380px]">
           <div>
             <h2 className="font-serif text-3xl font-bold text-foreground" data-testid="text-menu-title">
-              Nosso Cardápio
+              Faça Sua Encomenda
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Escolha entre nossa seleção de produtos fresquinhos
+              Selecione os produtos desejados e a quantidade. Garantimos qualidade e pontualidade na entrega.
             </p>
             
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">

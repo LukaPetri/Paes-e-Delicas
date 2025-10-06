@@ -124,13 +124,13 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="pickup" id="pickup" data-testid="radio-pickup" />
                         <Label htmlFor="pickup" className="font-normal">
-                          Retirar na Padaria
+                          Retirar na Loja (Pães e Delícias)
                         </Label>
                       </div>
                       <div className="flex items-center space-x-2">
                         <RadioGroupItem value="delivery" id="delivery" data-testid="radio-delivery" />
                         <Label htmlFor="delivery" className="font-normal">
-                          Entrega em Casa
+                          Entrega em Domicílio
                         </Label>
                       </div>
                     </RadioGroup>

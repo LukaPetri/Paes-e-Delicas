@@ -83,7 +83,7 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
                       <div>
                         {orderInfo.method === 'pickup' ? (
                           <p className="text-foreground" data-testid="text-pickup-info">
-                            Seu pedido estará pronto para retirada na padaria em até 30 minutos.
+                            Seu pedido estará pronto para retirada na Pães e Delícias. Você receberá uma notificação quando estiver pronto.
                           </p>
                         ) : (
                           <div data-testid="text-delivery-info">
@@ -94,7 +94,7 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
                               {orderInfo.address}
                             </p>
                             <p className="mt-2 text-muted-foreground">
-                              Previsão de entrega: 45-60 minutos
+                              Você receberá atualizações sobre o status da produção e entrega por e-mail.
                             </p>
                           </div>
                         )}

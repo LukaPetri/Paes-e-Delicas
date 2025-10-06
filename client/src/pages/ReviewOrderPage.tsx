@@ -94,7 +94,7 @@ export default function ReviewOrderPage({ cart, orderInfo, onNext, onBack }: Rev
                 <div data-testid="review-contact-method">
                   <p className="text-sm text-muted-foreground">Método de Pedido</p>
                   <p className="font-medium text-foreground">
-                    {orderInfo.method === 'pickup' ? 'Retirar na Padaria' : 'Entrega em Casa'}
+                    {orderInfo.method === 'pickup' ? 'Retirar na Loja' : 'Entrega em Domicílio'}
                   </p>
                 </div>
                 {orderInfo.method === 'delivery' && orderInfo.address && (
