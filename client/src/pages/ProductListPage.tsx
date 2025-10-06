@@ -11,6 +11,9 @@ import cinnamonRollImage from '@assets/generated_images/Cinnamon_roll_product_ph
 import cookieImage from '@assets/generated_images/Cookie_product_photo_f24adf59.png';
 import baguetteImage from '@assets/generated_images/Baguette_product_photo_7a9f833e.png';
 import muffinImage from '@assets/generated_images/Muffin_product_photo_88454fb3.png';
+import paoDeQueijoImage from '@assets/stock_images/brazilian_cheese_bre_49aaf6d7.jpg';
+import paoSalImage from '@assets/stock_images/brazilian_salt_bread_474ac15b.jpg';
+import tortaImage from '@assets/stock_images/fruit_tart_torta_de__0923b959.jpg';
 
 const MOCK_PRODUCTS: Product[] = [
   {
@@ -54,6 +57,27 @@ const MOCK_PRODUCTS: Product[] = [
     description: 'Muffins macios recheados com blueberries frescos',
     price: '4.49',
     imageUrl: muffinImage,
+  },
+  {
+    id: '7',
+    name: 'Pão de Queijo',
+    description: 'Pão de queijo mineiro tradicional, quentinho e crocante por fora',
+    price: '12.99',
+    imageUrl: paoDeQueijoImage,
+  },
+  {
+    id: '8',
+    name: 'Pão de Sal',
+    description: 'Pão francês tradicional, crocante e fresquinho',
+    price: '0.75',
+    imageUrl: paoSalImage,
+  },
+  {
+    id: '9',
+    name: 'Torta de Frutas',
+    description: 'Torta artesanal recheada com frutas frescas da estação',
+    price: '35.00',
+    imageUrl: tortaImage,
   },
 ];
 

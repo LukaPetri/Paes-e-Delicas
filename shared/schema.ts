@@ -44,6 +44,10 @@ export const orderInfoSchema = z.object({
   email: z.string().email("E-mail válido é obrigatório"),
   method: z.enum(["pickup", "delivery"]),
   address: z.string().optional(),
+  deliveryDate: z.string().min(1, "Data de entrega/retirada é obrigatória"),
+  deliveryTime: z.string().min(1, "Horário de entrega/retirada é obrigatório"),
+  paymentMethod: z.enum(["money", "debit", "credit", "pix"]),
+  observations: z.string().optional(),
 });
 
 export type OrderInfo = z.infer<typeof orderInfoSchema>;

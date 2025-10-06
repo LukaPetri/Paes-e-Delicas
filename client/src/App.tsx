@@ -21,6 +21,10 @@ function App() {
     email: '',
     method: 'pickup',
     address: '',
+    deliveryDate: '',
+    deliveryTime: '',
+    paymentMethod: 'money',
+    observations: '',
   });
 
   const handleRestart = () => {
@@ -32,6 +36,10 @@ function App() {
       email: '',
       method: 'pickup',
       address: '',
+      deliveryDate: '',
+      deliveryTime: '',
+      paymentMethod: 'money',
+      observations: '',
     });
   };
 

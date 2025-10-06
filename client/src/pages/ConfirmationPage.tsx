@@ -80,22 +80,51 @@ export default function ConfirmationPage({ cart, orderInfo, onRestart }: Confirm
                       ) : (
                         <Truck className="mt-0.5 h-5 w-5 text-primary" />
                       )}
-                      <div>
+                      <div className="flex-1">
                         {orderInfo.method === 'pickup' ? (
-                          <p className="text-foreground" data-testid="text-pickup-info">
-                            Seu pedido estará pronto para retirada na Pães e Delícias. Você receberá uma notificação quando estiver pronto.
-                          </p>
+                          <div data-testid="text-pickup-info">
+                            <p className="text-foreground font-medium">
+                              Pães e Delícias
+                            </p>
+                            <p className="mt-1 text-muted-foreground">
+                              Data: {new Date(orderInfo.deliveryDate + 'T00:00:00').toLocaleDateString('pt-BR')}
+                            </p>
+                            <p className="text-muted-foreground">
+                              Horário: {orderInfo.deliveryTime}
+                            </p>
+                            <p className="mt-2 text-foreground">
+                              Você receberá uma notificação quando seu pedido estiver pronto.
+                            </p>
+                          </div>
                         ) : (
                           <div data-testid="text-delivery-info">
-                            <p className="text-foreground">
-                              Seu pedido será entregue em:
-                            </p>
-                            <p className="mt-1 font-medium text-foreground">
+                            <p className="text-foreground font-medium">
                               {orderInfo.address}
                             </p>
-                            <p className="mt-2 text-muted-foreground">
+                            <p className="mt-1 text-muted-foreground">
+                              Data: {new Date(orderInfo.deliveryDate + 'T00:00:00').toLocaleDateString('pt-BR')}
+                            </p>
+                            <p className="text-muted-foreground">
+                              Horário previsto: {orderInfo.deliveryTime}
+                            </p>
+                            <p className="mt-2 text-foreground">
                               Você receberá atualizações sobre o status da produção e entrega por e-mail.
                             </p>
+                          </div>
+                        )}
+                        <div className="mt-3 pt-3 border-t">
+                          <p className="text-sm text-muted-foreground">Forma de Pagamento</p>
+                          <p className="font-medium text-foreground">
+                            {orderInfo.paymentMethod === 'money' && 'Dinheiro'}
+                            {orderInfo.paymentMethod === 'debit' && 'Cartão de Débito'}
+                            {orderInfo.paymentMethod === 'credit' && 'Cartão de Crédito'}
+                            {orderInfo.paymentMethod === 'pix' && 'PIX'}
+                          </p>
+                        </div>
+                        {orderInfo.observations && (
+                          <div className="mt-3 pt-3 border-t">
+                            <p className="text-sm text-muted-foreground">Observações</p>
+                            <p className="text-foreground">{orderInfo.observations}</p>
                           </div>
                         )}
                       </div>

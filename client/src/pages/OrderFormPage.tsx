@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import ProgressStepper from '@/components/ProgressStepper';
 import CartSummary from '@/components/CartSummary';
 import { orderInfoSchema, type OrderInfo, type CartItem } from '@shared/schema';
@@ -153,6 +155,80 @@ export default function OrderFormPage({ cart, orderInfo, onUpdate, onNext, onBac
                       )}
                     </div>
                   )}
+
+                  <div className="grid gap-6 md:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label htmlFor="deliveryDate">Data de {method === 'delivery' ? 'Entrega' : 'Retirada'} *</Label>
+                      <Input
+                        id="deliveryDate"
+                        type="date"
+                        {...register('deliveryDate')}
+                        data-testid="input-delivery-date"
+                        aria-invalid={!!errors.deliveryDate}
+                        min={new Date().toISOString().split('T')[0]}
+                      />
+                      {errors.deliveryDate && (
+                        <p className="text-sm text-destructive" data-testid="error-delivery-date">
+                          {errors.deliveryDate.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="deliveryTime">Horário de {method === 'delivery' ? 'Entrega' : 'Retirada'} *</Label>
+                      <Input
+                        id="deliveryTime"
+                        type="time"
+                        {...register('deliveryTime')}
+                        data-testid="input-delivery-time"
+                        aria-invalid={!!errors.deliveryTime}
+                      />
+                      {errors.deliveryTime && (
+                        <p className="text-sm text-destructive" data-testid="error-delivery-time">
+                          {errors.deliveryTime.message}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="paymentMethod">Forma de Pagamento *</Label>
+                    <Select
+                      defaultValue={orderInfo.paymentMethod}
+                      onValueChange={(value) => register('paymentMethod').onChange({ target: { value } })}
+                    >
+                      <SelectTrigger id="paymentMethod" data-testid="select-payment-method">
+                        <SelectValue placeholder="Selecione a forma de pagamento" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="money">Dinheiro</SelectItem>
+                        <SelectItem value="debit">Cartão de Débito</SelectItem>
+                        <SelectItem value="credit">Cartão de Crédito</SelectItem>
+                        <SelectItem value="pix">PIX</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {errors.paymentMethod && (
+                      <p className="text-sm text-destructive" data-testid="error-payment-method">
+                        {errors.paymentMethod.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="observations">Observações (opcional)</Label>
+                    <Textarea
+                      id="observations"
+                      {...register('observations')}
+                      placeholder="Instruções especiais, preferências, alergias, etc."
+                      data-testid="input-observations"
+                      rows={4}
+                    />
+                    {errors.observations && (
+                      <p className="text-sm text-destructive" data-testid="error-observations">
+                        {errors.observations.message}
+                      </p>
+                    )}
+                  </div>
 
                   <Button type="submit" size="lg" className="w-full" data-testid="button-next">
                     Continuar para Revisão

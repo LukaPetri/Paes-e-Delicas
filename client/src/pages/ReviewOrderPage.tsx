@@ -76,7 +76,7 @@ export default function ReviewOrderPage({ cart, orderInfo, onNext, onBack }: Rev
 
             <Card>
               <CardHeader>
-                <CardTitle>Informações de Contato</CardTitle>
+                <CardTitle>Informações de Contato e Entrega</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div data-testid="review-contact-name">
@@ -101,6 +101,35 @@ export default function ReviewOrderPage({ cart, orderInfo, onNext, onBack }: Rev
                   <div data-testid="review-contact-address">
                     <p className="text-sm text-muted-foreground">Endereço de Entrega</p>
                     <p className="font-medium text-foreground">{orderInfo.address}</p>
+                  </div>
+                )}
+                <div data-testid="review-delivery-date">
+                  <p className="text-sm text-muted-foreground">
+                    Data de {orderInfo.method === 'pickup' ? 'Retirada' : 'Entrega'}
+                  </p>
+                  <p className="font-medium text-foreground">
+                    {new Date(orderInfo.deliveryDate + 'T00:00:00').toLocaleDateString('pt-BR')}
+                  </p>
+                </div>
+                <div data-testid="review-delivery-time">
+                  <p className="text-sm text-muted-foreground">
+                    Horário de {orderInfo.method === 'pickup' ? 'Retirada' : 'Entrega'}
+                  </p>
+                  <p className="font-medium text-foreground">{orderInfo.deliveryTime}</p>
+                </div>
+                <div data-testid="review-payment-method">
+                  <p className="text-sm text-muted-foreground">Forma de Pagamento</p>
+                  <p className="font-medium text-foreground">
+                    {orderInfo.paymentMethod === 'money' && 'Dinheiro'}
+                    {orderInfo.paymentMethod === 'debit' && 'Cartão de Débito'}
+                    {orderInfo.paymentMethod === 'credit' && 'Cartão de Crédito'}
+                    {orderInfo.paymentMethod === 'pix' && 'PIX'}
+                  </p>
+                </div>
+                {orderInfo.observations && (
+                  <div data-testid="review-observations">
+                    <p className="text-sm text-muted-foreground">Observações</p>
+                    <p className="font-medium text-foreground">{orderInfo.observations}</p>
                   </div>
                 )}
               </CardContent>
